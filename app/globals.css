@@ -382,7 +382,7 @@ img {
 
 .visual-frame {
   position: relative;
-  aspect-ratio: 1.26;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 48% 48% 10px 10px / 14% 14% 3% 3%;
   background: var(--pink-soft);
@@ -399,7 +399,7 @@ img {
 }
 
 .hero-visual:hover .visual-frame img {
-  transform: scale(1.035);
+  transform: scale(1.006);
 }
 
 .frame-shine {
@@ -1903,8 +1903,8 @@ footer small {
   .hero-actions > * { width: 100%; }
   .personal-signature { grid-template-columns: 1fr; }
   .hero-visual { margin: 0; }
-  .visual-frame { aspect-ratio: .92; border-radius: 44% 44% 8px 8px / 10% 10% 2% 2%; }
-  .visual-frame img { object-position: 29% center; }
+  .visual-frame { aspect-ratio: 16 / 9; border-radius: 44% 44% 8px 8px / 10% 10% 2% 2%; }
+  .visual-frame img { object-position: center; }
   .room-badge { right: -4px; top: -28px; width: 92px; height: 92px; }
   .visual-note { left: 12px; bottom: -58px; width: calc(100% - 24px); }
   .scroll-cue { display: none; }
