@@ -415,7 +415,7 @@ export default function Home() {
 
         <div className="hero-visual" aria-label="椎名真白专属插画">
           <div className="visual-frame">
-            <img src="/og-subtle.png" alt="椎名真白在雪白画室中的专属插画" />
+            <img src="/og-contrast.png" alt="椎名真白在雪白画室中的专属插画" />
             <div className="frame-shine" />
           </div>
           <button
