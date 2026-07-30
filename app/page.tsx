@@ -7,7 +7,8 @@ type GalleryItem = {
   title: string;
   note: string;
   src: string;
-  category: "mashiro" | "official" | "private";
+  category: "close" | "mid" | "scene";
+  source: string;
   size?: "wide" | "tall";
   position?: string;
 };
@@ -15,165 +16,213 @@ type GalleryItem = {
 const gallery: GalleryItem[] = [
   {
     id: 1,
-    title: "雪白画室",
-    note: "为真白收藏的第一束春日光",
-    src: "/og-subtle.png",
-    category: "private",
-    size: "wide",
+    title: "侧颜与蓝",
+    note: "视线停在红瞳，也停在那一小片安静的蓝。",
+    src: "/gallery-v2/mashiro-01-close.jpg",
+    category: "close",
+    source: "你提供的无水印示范",
+    size: "tall",
   },
   {
     id: 2,
-    title: "Room 202",
-    note: "椎名真白官方角色设定",
-    src: "/mashiro-official.png",
-    category: "mashiro",
+    title: "房间里的回眸",
+    note: "像是刚从画纸上抬头，连空气也一起慢下来。",
+    src: "/gallery-v2/mashiro-02-room.jpg",
+    category: "mid",
+    source: "你提供的无水印示范",
     size: "wide",
   },
   {
     id: 3,
-    title: "红瞳近景",
-    note: "安静得像一张尚未落笔的画",
-    src: "/og-subtle.png",
-    category: "mashiro",
-    size: "tall",
-    position: "18% center",
+    title: "聚光灯下",
+    note: "远一点看，真白仍然是画面唯一的重心。",
+    src: "/gallery-v2/mashiro-03-night.jpg",
+    category: "scene",
+    source: "动画官网 · 第 1 话",
+    size: "wide",
   },
   {
     id: 4,
-    title: "表情设定",
-    note: "每一个细微表情都值得单独收藏",
-    src: "/mashiro-official.png",
-    category: "mashiro",
-    position: "82% center",
+    title: "窗边停顿",
+    note: "没有台词的一秒，反而最像她。",
+    src: "/gallery-v2/mashiro-04-window.jpg",
+    category: "close",
+    source: "动画官网 · 第 1 话",
   },
   {
     id: 5,
-    title: "真白挂画",
-    note: "只属于真白的粉白色收藏",
-    src: "/gallery-mashiro-tapestry.jpg",
-    category: "official",
-    size: "tall",
+    title: "年轮蛋糕",
+    note: "认真吃甜点的样子，也被好好收进这一格。",
+    src: "/gallery-v2/mashiro-05-baumkuchen.jpg",
+    category: "mid",
+    source: "动画官网 · 第 2 话",
   },
   {
     id: 6,
-    title: "真白方巾",
-    note: "把安静的午后收进一块柔软画布",
-    src: "/gallery-mashiro-towel.jpg",
-    category: "official",
+    title: "倒置的夕阳",
+    note: "光线把世界翻转，红瞳依然清醒。",
+    src: "/gallery-v2/mashiro-06-sunset.jpg",
+    category: "close",
+    source: "动画官网 · 第 3 话",
+    size: "wide",
   },
   {
     id: 7,
-    title: "绘画时间",
-    note: "真白与她没有画完的下一笔",
-    src: "/gallery-mashiro-mousepad.jpg",
-    category: "official",
-    size: "wide",
+    title: "静静看着",
+    note: "安静得像留白，却让视线无法离开。",
+    src: "/gallery-v2/mashiro-07-quiet.jpg",
+    category: "close",
+    source: "动画官网 · 第 4 话",
   },
   {
     id: 8,
-    title: "双面真白",
-    note: "同一份喜欢的两种收藏方式",
-    src: "/gallery-mashiro-cushion.jpg",
-    category: "official",
+    title: "桌边画稿",
+    note: "日常、画纸和一束从窗边落下来的光。",
+    src: "/gallery-v2/mashiro-08-desk.jpg",
+    category: "mid",
+    source: "动画官网 · 第 5 话",
+    size: "wide",
   },
   {
     id: 9,
-    title: "泳池边的真白",
-    note: "清透蓝色衬得红瞳更加醒目",
-    src: "/gallery-mashiro-poster.jpg",
-    category: "official",
-    size: "wide",
+    title: "红瞳特写",
+    note: "只留一双眼睛，也足够认出真白。",
+    src: "/gallery-v2/mashiro-09-eyes.jpg",
+    category: "close",
+    source: "动画官网 · 第 10 话",
+    size: "tall",
   },
   {
     id: 10,
-    title: "掌心收藏",
-    note: "让真白住进每天都会看见的地方",
-    src: "/gallery-mashiro-phone.jpg",
-    category: "official",
+    title: "吹干头发",
+    note: "平常得不能再平常的一刻，却很适合反复看。",
+    src: "/gallery-v2/mashiro-10-hairdryer.jpg",
+    category: "mid",
+    source: "动画官网 · 第 13 话",
   },
   {
     id: 11,
-    title: "真白手办",
-    note: "安静坐着，也依然是视线的中心",
-    src: "/gallery-mashiro-figure.jpg",
-    category: "official",
-    size: "tall",
+    title: "侧目",
+    note: "一点点疑惑，和一点点只属于她的直白。",
+    src: "/gallery-v2/mashiro-11-sideglance.jpg",
+    category: "close",
+    source: "动画官网 · 第 17 话",
   },
   {
     id: 12,
-    title: "晚安真白",
-    note: "一整晚的柔软色彩都留给她",
-    src: "/gallery-mashiro-pillow.jpg",
-    category: "official",
-    size: "wide",
+    title: "漫画封面",
+    note: "从她的肩后看过去，画里也还是她。",
+    src: "/gallery-v2/mashiro-12-manga.jpg",
+    category: "scene",
+    source: "动画官网 · 第 21 话",
+    size: "tall",
   },
   {
     id: 13,
-    title: "浅金色光线",
-    note: "发梢被春日照亮的一瞬",
-    src: "/og-subtle.png",
-    category: "mashiro",
-    position: "10% center",
+    title: "深蓝夜色",
+    note: "夜色压低了饱和度，只留下真白的轮廓。",
+    src: "/gallery-v2/mashiro-13-night-room.jpg",
+    category: "scene",
+    source: "动画官网 · 第 22 话",
+    size: "wide",
   },
   {
     id: 14,
-    title: "画稿之间",
-    note: "纸张飞起时，真白依然安静",
-    src: "/og-subtle.png",
-    category: "private",
-    size: "wide",
-    position: "35% center",
+    title: "暖光",
+    note: "暖橙色落下来，表情也变得比平时更柔软。",
+    src: "/gallery-v2/mashiro-14-warm-light.jpg",
+    category: "close",
+    source: "动画官网 · 第 24 话",
   },
   {
     id: 15,
-    title: "Room 202 全身设定",
-    note: "最熟悉的校服与最特别的真白",
-    src: "/mashiro-official.png",
-    category: "mashiro",
+    title: "柔软侧影",
+    note: "浅金长发从肩头落下，像被光轻轻描了一遍。",
+    src: "/gallery-v2/mashiro-15-soft-profile.jpg",
+    category: "close",
+    source: "动画官网 · 第 6 话",
     size: "tall",
-    position: "12% center",
   },
   {
     id: 16,
-    title: "真白侧颜",
-    note: "官方设定里的安静侧影",
-    src: "/mashiro-official.png",
-    category: "mashiro",
-    position: "68% center",
+    title: "苹果与帽檐",
+    note: "场景热闹，真白的节奏还是慢半拍。",
+    src: "/gallery-v2/mashiro-16-festival.jpg",
+    category: "mid",
+    source: "动画官网 · 第 7 话",
+    size: "tall",
   },
   {
     id: 17,
-    title: "粉白线稿",
-    note: "挂画里藏着另一幅真白",
-    src: "/gallery-mashiro-tapestry.jpg",
-    category: "official",
-    size: "wide",
-    position: "24% center",
+    title: "森林展牌",
+    note: "有一点奇妙装扮，也仍然是真白式的镇定。",
+    src: "/gallery-v2/mashiro-17-forest.jpg",
+    category: "scene",
+    source: "动画官网 · 第 11 话",
+    size: "tall",
   },
   {
     id: 18,
-    title: "年轮蛋糕时刻",
-    note: "今天的灵感，也从喜欢的甜点开始",
-    src: "/og-subtle.png",
-    category: "private",
-    position: "12% bottom",
+    title: "冬日绒球",
+    note: "只露出半个侧影，也能认出那束浅金色。",
+    src: "/gallery-v2/mashiro-18-winter.jpg",
+    category: "mid",
+    source: "动画官网 · 第 14 话",
+    size: "tall",
   },
   {
     id: 19,
-    title: "真白收藏套",
-    note: "把同一个身影带进不同日常",
-    src: "/gallery-mashiro-phone.jpg",
-    category: "official",
-    size: "wide",
-    position: "55% center",
+    title: "走廊尽头",
+    note: "远一点的真白，像画面里被特意留下的标记。",
+    src: "/gallery-v2/mashiro-19-hallway.jpg",
+    category: "scene",
+    source: "动画官网 · 第 15 话",
+    size: "tall",
   },
   {
     id: 20,
-    title: "只看真白",
-    note: "画廊的最后一格，也只留给她",
-    src: "/gallery-mashiro-cushion.jpg",
-    category: "mashiro",
-    position: "22% center",
+    title: "小小一口",
+    note: "认真看着手里的点心，连动作都很轻。",
+    src: "/gallery-v2/mashiro-20-snack.jpg",
+    category: "mid",
+    source: "动画官网 · 第 16 话",
+    size: "tall",
+  },
+  {
+    id: 21,
+    title: "教室门边",
+    note: "站在亮处的真白，把走廊也变得安静。",
+    src: "/gallery-v2/mashiro-21-school.jpg",
+    category: "mid",
+    source: "动画官网 · 第 18 话",
+    size: "tall",
+  },
+  {
+    id: 22,
+    title: "画室一隅",
+    note: "镜头退远一点，画架、光线和真白都在。",
+    src: "/gallery-v2/mashiro-22-art-room.jpg",
+    category: "scene",
+    source: "动画官网 · 第 19 话",
+    size: "tall",
+  },
+  {
+    id: 23,
+    title: "晴空下",
+    note: "蓝天让浅金色更亮，也让红瞳更清楚。",
+    src: "/gallery-v2/mashiro-23-morning.jpg",
+    category: "scene",
+    source: "动画官网 · 第 20 话",
+    size: "tall",
+  },
+  {
+    id: 24,
+    title: "雨伞下",
+    note: "雨天的远景，只留下一束浅金色背影。",
+    src: "/gallery-v2/mashiro-24-rain.jpg",
+    category: "scene",
+    source: "动画官网 · 第 21 话",
+    size: "tall",
   },
 ];
 
@@ -188,15 +237,29 @@ export default function Home() {
   const [support, setSupport] = useState(202);
   const [filter, setFilter] = useState<"all" | GalleryItem["category"]>("all");
   const [selected, setSelected] = useState<GalleryItem | null>(null);
+  const [galleryOrder, setGalleryOrder] = useState(() => gallery.map((item) => item.id));
+  const [viewMode, setViewMode] = useState<"mosaic" | "film">("mosaic");
+  const [favorites, setFavorites] = useState<Set<number>>(new Set());
   const [roomClicks, setRoomClicks] = useState(0);
   const [mood, setMood] = useState(0);
   const [sparks, setSparks] = useState<
     { id: number; left: number; top: number; glyph: string }[]
   >([]);
 
+  const visibleGallery = useMemo(() => {
+    const ordered = galleryOrder
+      .map((id) => gallery.find((item) => item.id === id))
+      .filter((item): item is GalleryItem => Boolean(item));
+    return filter === "all" ? ordered : ordered.filter((item) => item.category === filter);
+  }, [filter, galleryOrder]);
+
   useEffect(() => {
     const saved = Number(window.localStorage.getItem("mashiro-support"));
     if (Number.isFinite(saved) && saved >= 202) setSupport(saved);
+    const savedFavorites = JSON.parse(window.localStorage.getItem("mashiro-gallery-favorites") ?? "[]");
+    if (Array.isArray(savedFavorites)) {
+      setFavorites(new Set(savedFavorites.filter((id) => typeof id === "number")));
+    }
 
     const moveGlow = (event: PointerEvent) => {
       document.documentElement.style.setProperty("--mouse-x", `${event.clientX}px`);
@@ -209,15 +272,18 @@ export default function Home() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelected(null);
+      if (!selected || visibleGallery.length === 0) return;
+      const current = visibleGallery.findIndex((item) => item.id === selected.id);
+      if (event.key === "ArrowRight") {
+        setSelected(visibleGallery[(current + 1) % visibleGallery.length]);
+      }
+      if (event.key === "ArrowLeft") {
+        setSelected(visibleGallery[(current - 1 + visibleGallery.length) % visibleGallery.length]);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  const visibleGallery = useMemo(
-    () => (filter === "all" ? gallery : gallery.filter((item) => item.category === filter)),
-    [filter],
-  );
+  }, [selected, visibleGallery]);
 
   const addSupport = (event: React.MouseEvent<HTMLButtonElement>) => {
     const next = support + 1;
@@ -238,6 +304,33 @@ export default function Home() {
   };
 
   const knockRoom = () => setRoomClicks((count) => Math.min(count + 1, 5));
+
+  const toggleFavorite = (id: number) => {
+    setFavorites((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      window.localStorage.setItem("mashiro-gallery-favorites", JSON.stringify([...next]));
+      return next;
+    });
+  };
+
+  const shuffleGallery = () => {
+    setGalleryOrder((current) => {
+      const next = [...current];
+      for (let index = next.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [next[index], next[swapIndex]] = [next[swapIndex], next[index]];
+      }
+      return next;
+    });
+  };
+
+  const moveLightbox = (offset: number) => {
+    if (!selected || visibleGallery.length === 0) return;
+    const current = visibleGallery.findIndex((item) => item.id === selected.id);
+    setSelected(visibleGallery[(current + offset + visibleGallery.length) % visibleGallery.length]);
+  };
 
   return (
     <main>
@@ -411,16 +504,23 @@ export default function Home() {
         <div className="section-shell">
           <div className="section-heading gallery-heading">
             <div>
-              <span className="section-index">03 / COLLECTION GALLERY</span>
-              <h2>真白收藏画廊 <sup>{gallery.length}</sup></h2>
-              <p>点击任意藏品，可以进入沉浸式查看。</p>
+              <span className="section-index">03 / MASHIRO FILM ARCHIVE</span>
+              <h2>真白影像画廊 <sup>{gallery.length}</sup></h2>
+              <p>近景、中景与场景镜头交错排列。点击照片后可用方向键翻页。</p>
             </div>
-            <div className="gallery-filters" role="group" aria-label="筛选画廊">
+            <div className="gallery-summary" aria-label="画廊状态">
+              <span><b>{String(visibleGallery.length).padStart(2, "0")}</b> 正在展出</span>
+              <span><b>{String(favorites.size).padStart(2, "0")}</b> 已收藏</span>
+            </div>
+          </div>
+
+          <div className="gallery-toolbar">
+            <div className="gallery-filters" role="group" aria-label="按景别筛选画廊">
               {[
-                ["all", "全部"],
-                ["mashiro", "真白特写"],
-                ["official", "官方藏品"],
-                ["private", "私藏创作"],
+                ["all", "全部镜头"],
+                ["close", "近景特写"],
+                ["mid", "中景日常"],
+                ["scene", "氛围远景"],
               ].map(([value, label]) => (
                 <button
                   className={filter === value ? "active" : ""}
@@ -431,31 +531,72 @@ export default function Home() {
                 </button>
               ))}
             </div>
-          </div>
-          <div className="gallery-grid">
-            {visibleGallery.map((item, index) => (
+            <div className="gallery-tools" role="group" aria-label="画廊显示方式">
+              <button onClick={shuffleGallery} aria-label="随机重排画廊">
+                <span>↝</span> 随机排布
+              </button>
               <button
+                className={viewMode === "mosaic" ? "active" : ""}
+                onClick={() => setViewMode("mosaic")}
+                aria-pressed={viewMode === "mosaic"}
+              >
+                ▦ 拼贴
+              </button>
+              <button
+                className={viewMode === "film" ? "active" : ""}
+                onClick={() => setViewMode("film")}
+                aria-pressed={viewMode === "film"}
+              >
+                ▤ 胶片
+              </button>
+            </div>
+          </div>
+
+          <div className={`gallery-grid ${viewMode}`}>
+            {visibleGallery.map((item, index) => (
+              <article
                 className={`gallery-item ${item.size ?? ""}`}
                 key={item.id}
-                onClick={() => setSelected(item)}
                 style={{ "--delay": `${index * 35}ms` } as React.CSSProperties}
               >
-                <img
-                  src={item.src}
-                  alt={item.title}
-                  style={{ objectPosition: item.position ?? "center" }}
-                />
-                <span className="gallery-number">{String(item.id).padStart(2, "0")}</span>
-                <span className="gallery-meta">
-                  <b>{item.title}</b>
-                  <small>{item.note}</small>
-                </span>
-                <i className="gallery-open">＋</i>
-              </button>
+                <button
+                  className="gallery-image-button"
+                  onClick={() => setSelected(item)}
+                  aria-label={`查看 ${item.title}`}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    style={{ objectPosition: item.position ?? "center" }}
+                  />
+                  <span className="gallery-number">{String(item.id).padStart(2, "0")}</span>
+                  <span className="gallery-shot">
+                    {item.category === "close" ? "CLOSE" : item.category === "mid" ? "MID" : "SCENE"}
+                  </span>
+                  <span className="gallery-meta">
+                    <b>{item.title}</b>
+                    <small>{item.note}</small>
+                  </span>
+                  <i className="gallery-open">↗</i>
+                </button>
+                <button
+                  className={`gallery-favorite ${favorites.has(item.id) ? "saved" : ""}`}
+                  onClick={() => toggleFavorite(item.id)}
+                  aria-label={favorites.has(item.id) ? `取消收藏 ${item.title}` : `收藏 ${item.title}`}
+                  aria-pressed={favorites.has(item.id)}
+                >
+                  {favorites.has(item.id) ? "♥" : "♡"}
+                </button>
+              </article>
             ))}
           </div>
+          <div className="gallery-hint" aria-hidden="true">
+            <span>DRAG / SCROLL</span>
+            <i />
+            <span>ROOM 202 · {String(visibleGallery.length).padStart(2, "0")} FRAMES</span>
+          </div>
           <p className="source-note">
-            所有官方资料图均只展示椎名真白，素材来源于作品官方网站，仅作为非商业个人收藏展示。
+            画廊仅展示椎名真白。动画截图来自作品官方站点，另含两张由你提供的无水印示范图，仅作非商业个人收藏展示。
           </p>
         </div>
       </section>
@@ -505,12 +646,33 @@ export default function Home() {
       {selected && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={selected.title} onClick={() => setSelected(null)}>
           <button className="lightbox-close" onClick={() => setSelected(null)} aria-label="关闭大图">×</button>
+          <button className="lightbox-nav previous" onClick={(event) => { event.stopPropagation(); moveLightbox(-1); }} aria-label="上一张">←</button>
+          <button className="lightbox-nav next" onClick={(event) => { event.stopPropagation(); moveLightbox(1); }} aria-label="下一张">→</button>
           <div className="lightbox-content" onClick={(event) => event.stopPropagation()}>
-            <img src={selected.src} alt={selected.title} />
-            <div>
-              <span>COLLECTION {String(selected.id).padStart(2, "0")}</span>
+            <div className="lightbox-image">
+              <img src={selected.src} alt={selected.title} />
+              <span className="lightbox-scan" aria-hidden="true" />
+            </div>
+            <div className="lightbox-copy">
+              <span>
+                FRAME {String(visibleGallery.findIndex((item) => item.id === selected.id) + 1).padStart(2, "0")}
+                {" / "}
+                {String(visibleGallery.length).padStart(2, "0")}
+              </span>
               <h3>{selected.title}</h3>
               <p>{selected.note}</p>
+              <small>{selected.source}</small>
+              <button
+                className={favorites.has(selected.id) ? "saved" : ""}
+                onClick={() => toggleFavorite(selected.id)}
+                aria-pressed={favorites.has(selected.id)}
+              >
+                {favorites.has(selected.id) ? "♥ 已留在收藏里" : "♡ 留下这一格"}
+              </button>
+              <div className="lightbox-progress" aria-hidden="true">
+                <i style={{ width: `${((visibleGallery.findIndex((item) => item.id === selected.id) + 1) / visibleGallery.length) * 100}%` }} />
+              </div>
+              <em>← → 方向键翻页 · ESC 关闭</em>
             </div>
           </div>
         </div>
