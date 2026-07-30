@@ -351,7 +351,7 @@ img {
   color: var(--pink-deep);
 }
 
-.fan-signature {
+.personal-signature {
   max-width: 430px;
   display: grid;
   grid-template-columns: 110px 1fr;
@@ -361,14 +361,14 @@ img {
   border-top: 1px solid var(--line);
 }
 
-.fan-signature span {
+.personal-signature span {
   color: var(--muted);
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.2em;
 }
 
-.fan-signature p {
+.personal-signature p {
   margin: 0;
   color: #4d4850;
   font-size: 12px;
@@ -688,7 +688,7 @@ img {
 .color.cream { background: var(--cream); }
 .color.blue { background: var(--blue); }
 
-.fan-rating {
+.affection-meter {
   position: absolute;
   left: 34px;
   right: 34px;
@@ -700,13 +700,13 @@ img {
   font-size: 9px;
 }
 
-.fan-rating div { display: flex; gap: 3px; }
-.fan-rating i {
+.affection-meter div { display: flex; gap: 3px; }
+.affection-meter i {
   width: 18px;
   height: 3px;
   background: var(--pink-deep);
 }
-.fan-rating b {
+.affection-meter b {
   color: var(--pink-deep);
   font-family: Georgia, serif;
   font-size: 22px;
@@ -1004,7 +1004,7 @@ img {
   font-size: 9px;
 }
 
-.fan-lab {
+.interaction-lab {
   padding-bottom: 140px;
 }
 
@@ -1275,7 +1275,7 @@ footer small {
   .hero-intro { font-size: 19px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions > * { width: 100%; }
-  .fan-signature { grid-template-columns: 1fr; }
+  .personal-signature { grid-template-columns: 1fr; }
   .hero-visual { margin: 0; }
   .visual-frame { aspect-ratio: .92; border-radius: 44% 44% 8px 8px / 10% 10% 2% 2%; }
   .visual-frame img { object-position: 29% center; }

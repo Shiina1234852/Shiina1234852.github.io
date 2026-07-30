@@ -7,7 +7,7 @@ type GalleryItem = {
   title: string;
   note: string;
   src: string;
-  category: "mashiro" | "official" | "fan";
+  category: "mashiro" | "official" | "private";
   size?: "wide" | "tall";
   position?: string;
 };
@@ -17,8 +17,8 @@ const gallery: GalleryItem[] = [
     id: 1,
     title: "雪白画室",
     note: "为真白收藏的第一束春日光",
-    src: "/og.png",
-    category: "fan",
+    src: "/og-subtle.png",
+    category: "private",
     size: "wide",
   },
   {
@@ -33,7 +33,7 @@ const gallery: GalleryItem[] = [
     id: 3,
     title: "红瞳近景",
     note: "安静得像一张尚未落笔的画",
-    src: "/og.png",
+    src: "/og-subtle.png",
     category: "mashiro",
     size: "tall",
     position: "18% center",
@@ -111,7 +111,7 @@ const gallery: GalleryItem[] = [
     id: 13,
     title: "浅金色光线",
     note: "发梢被春日照亮的一瞬",
-    src: "/og.png",
+    src: "/og-subtle.png",
     category: "mashiro",
     position: "10% center",
   },
@@ -119,8 +119,8 @@ const gallery: GalleryItem[] = [
     id: 14,
     title: "画稿之间",
     note: "纸张飞起时，真白依然安静",
-    src: "/og.png",
-    category: "fan",
+    src: "/og-subtle.png",
+    category: "private",
     size: "wide",
     position: "35% center",
   },
@@ -154,8 +154,8 @@ const gallery: GalleryItem[] = [
     id: 18,
     title: "年轮蛋糕时刻",
     note: "今天的灵感，也从喜欢的甜点开始",
-    src: "/og.png",
-    category: "fan",
+    src: "/og-subtle.png",
+    category: "private",
     position: "12% bottom",
   },
   {
@@ -263,7 +263,7 @@ export default function Home() {
           <span className="brand-mark">真</span>
           <span>
             <b>SHIINA MASHIRO</b>
-            <small>ROOM 202 FAN ARCHIVE</small>
+            <small>ROOM 202 PRIVATE COLLECTION</small>
           </span>
         </a>
         <nav aria-label="主导航">
@@ -274,7 +274,7 @@ export default function Home() {
         </nav>
         <div className="header-status">
           <span className="pulse-dot" />
-          FAN SIGNAL · {support}
+          MASHIRO SIGNAL · {support}
         </div>
       </header>
 
@@ -292,7 +292,7 @@ export default function Home() {
           <p className="hero-intro">
             这里不是人物百科。
             <br />
-            是一位粉丝把喜欢认真收藏起来的地方。
+            只是把那些不想忘记的瞬间，认真放在一起。
           </p>
           <div className="hero-actions">
             <a className="primary-button" href="#gallery">
@@ -302,15 +302,15 @@ export default function Home() {
               为真白点亮 <span>♡ {support}</span>
             </button>
           </div>
-          <div className="fan-signature">
-            <span>FAN DECLARATION</span>
+          <div className="personal-signature">
+            <span>PERSONAL NOTE</span>
             <p>“喜欢她的第很多天，依旧会被那双红色眼睛击中。”</p>
           </div>
         </div>
 
         <div className="hero-visual" aria-label="椎名真白专属插画">
           <div className="visual-frame">
-            <img src="/og.png" alt="椎名真白在雪白画室中的专属插画" />
+            <img src="/og-subtle.png" alt="椎名真白在雪白画室中的专属插画" />
             <div className="frame-shine" />
           </div>
           <button
@@ -348,7 +348,7 @@ export default function Home() {
         <div className="section-heading">
           <span className="section-index">01 / PROFILE</span>
           <h2>关于真白，<em>每一项都值得收藏。</em></h2>
-          <p>不讲故事梗概，只记录一个粉丝真正放在心上的细节。</p>
+          <p>不讲故事梗概，只把那些值得反复看见的细节留在这里。</p>
         </div>
         <div className="profile-grid">
           <article className="profile-card profile-image">
@@ -367,14 +367,14 @@ export default function Home() {
               <div><dt>偏爱</dt><dd>年轮蛋糕 · 画画 · 安静</dd></div>
               <div><dt>声优</dt><dd>茅野爱衣</dd></div>
             </dl>
-            <div className="fan-rating">
-              <span>我的偏爱浓度</span>
+            <div className="affection-meter">
+              <span>收藏浓度</span>
               <div><i /><i /><i /><i /><i /></div>
               <b>∞</b>
             </div>
           </article>
           <article className="profile-card quote-card">
-            <span>FAN NOTE / 01</span>
+            <span>COLLECTION NOTE / 01</span>
             <p>她像一张留白很多的画。越安静，越让人想一直看下去。</p>
             <div className="scribble">mashiro!</div>
           </article>
@@ -384,10 +384,10 @@ export default function Home() {
       <section className="love section-shell" id="love">
         <div className="section-heading split-heading">
           <div>
-            <span className="section-index">02 / WHY I&apos;M A FAN</span>
-            <h2>这份偏爱，<em>很难保持低调。</em></h2>
+            <span className="section-index">02 / DETAILS THAT STAY</span>
+            <h2>有些细节，<em>看过之后就很难忘记。</em></h2>
           </div>
-          <p>如果有人问这个网站是谁做的——答案很明显：一个把“真白”写进每个像素里的粉丝。</p>
+          <p>没有写在标题里的答案，大概都藏在反复出现的 202、浅金色与每一格留白里。</p>
         </div>
         <div className="love-grid">
           {[
@@ -420,7 +420,7 @@ export default function Home() {
                 ["all", "全部"],
                 ["mashiro", "真白特写"],
                 ["official", "官方藏品"],
-                ["fan", "粉丝创作"],
+                ["private", "私藏创作"],
               ].map(([value, label]) => (
                 <button
                   className={filter === value ? "active" : ""}
@@ -455,19 +455,19 @@ export default function Home() {
             ))}
           </div>
           <p className="source-note">
-            所有官方资料图均只展示椎名真白，素材来源于作品官方网站，仅作为非商业粉丝收藏展示。
+            所有官方资料图均只展示椎名真白，素材来源于作品官方网站，仅作为非商业个人收藏展示。
           </p>
         </div>
       </section>
 
-      <section className="fan-lab section-shell" id="lab">
+      <section className="interaction-lab section-shell" id="lab">
         <div className="section-heading">
-          <span className="section-index">04 / FAN INTERACTION LAB</span>
+          <span className="section-index">04 / ROOM 202 INTERACTION</span>
           <h2>把喜欢变成<em>可以触碰的机关。</em></h2>
         </div>
         <div className="lab-grid">
           <article className="lab-card support-machine">
-            <span>LIVE FAN SIGNAL</span>
+            <span>MASHIRO SIGNAL · 202</span>
             <div className="support-number">{support}</div>
             <p>这台机器会记住你为真白点亮的每一次心动。</p>
             <button onClick={addSupport}>点亮真白能量 <b>♡</b></button>
@@ -494,12 +494,12 @@ export default function Home() {
 
       <footer>
         <div className="footer-mark">椎名真白</div>
-        <p>MADE WITH QUIET DEVOTION · ROOM 202 FAN ARCHIVE</p>
+        <p>MADE WITH QUIET DEVOTION · ROOM 202 PRIVATE COLLECTION</p>
         <div>
           <a href="https://sakurasou.tv/character.html" target="_blank" rel="noreferrer">动画官网 ↗</a>
           <a href="https://sakurasou.dengeki.com/character/" target="_blank" rel="noreferrer">原作官网 ↗</a>
         </div>
-        <small>非商业粉丝作品。角色与作品相关权利归原作者及权利方所有。</small>
+        <small>非商业个人收藏页面。角色与作品相关权利归原作者及权利方所有。</small>
       </footer>
 
       {selected && (
