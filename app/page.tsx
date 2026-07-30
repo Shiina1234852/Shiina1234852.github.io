@@ -240,6 +240,8 @@ export default function Home() {
   const [galleryOrder, setGalleryOrder] = useState(() => gallery.map((item) => item.id));
   const [viewMode, setViewMode] = useState<"mosaic" | "film">("mosaic");
   const [favorites, setFavorites] = useState<Set<number>>(new Set());
+  const [autoFrame, setAutoFrame] = useState(0);
+  const [autoPaused, setAutoPaused] = useState(false);
   const [roomClicks, setRoomClicks] = useState(0);
   const [mood, setMood] = useState(0);
   const [sparks, setSparks] = useState<
@@ -252,6 +254,7 @@ export default function Home() {
       .filter((item): item is GalleryItem => Boolean(item));
     return filter === "all" ? ordered : ordered.filter((item) => item.category === filter);
   }, [filter, galleryOrder]);
+  const featuredItem = visibleGallery[autoFrame % Math.max(visibleGallery.length, 1)] ?? gallery[0];
 
   useEffect(() => {
     const saved = Number(window.localStorage.getItem("mashiro-support"));
@@ -284,6 +287,15 @@ export default function Home() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [selected, visibleGallery]);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (autoPaused || reducedMotion.matches || visibleGallery.length < 2) return;
+    const timer = window.setInterval(() => {
+      setAutoFrame((current) => (current + 1) % visibleGallery.length);
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [autoPaused, visibleGallery]);
 
   const addSupport = (event: React.MouseEvent<HTMLButtonElement>) => {
     const next = support + 1;
@@ -419,16 +431,6 @@ export default function Home() {
             <span>01</span>
             <p>长发像落在纸上的浅金色颜料，红瞳是整幅画的落款。</p>
           </div>
-          {roomClicks >= 5 && (
-            <div className="secret-note" role="status">
-              <button onClick={() => setRoomClicks(0)} aria-label="关闭隐藏便签">
-                ×
-              </button>
-              <small>SECRET NOTE · 202</small>
-              <b>你发现了真白的隐藏画稿。</b>
-              <p>欢迎来到 202 号房。今天也请好好珍藏你的喜欢。</p>
-            </div>
-          )}
         </div>
 
         <div className="scroll-cue">
@@ -514,6 +516,48 @@ export default function Home() {
             </div>
           </div>
 
+          <div
+            className={`gallery-featured ${autoPaused ? "paused" : ""}`}
+            onMouseEnter={() => setAutoPaused(true)}
+            onMouseLeave={() => setAutoPaused(false)}
+          >
+            <button
+              className="gallery-featured-image"
+              onClick={() => setSelected(featuredItem)}
+              aria-label={`查看自动轮播画面：${featuredItem.title}`}
+            >
+              <img key={featuredItem.id} src={featuredItem.src} alt={featuredItem.title} decoding="async" />
+              <span className="featured-vignette" aria-hidden="true" />
+              <span className="featured-index">{String(featuredItem.id).padStart(2, "0")}</span>
+              <span className="featured-copy">
+                <small>4× AI RESTORED · AUTO FRAME</small>
+                <b>{featuredItem.title}</b>
+                <em>{featuredItem.note}</em>
+              </span>
+              <i className="featured-open">点击展开 ↗</i>
+            </button>
+            <button
+              className="featured-auto-toggle"
+              onClick={() => setAutoPaused((current) => !current)}
+              aria-pressed={autoPaused}
+            >
+              <i className="auto-pulse" />
+              {autoPaused ? "继续自动播放" : "自动播放中"}
+            </button>
+            <div className="featured-timeline" aria-label="自动轮播进度">
+              {visibleGallery.map((item, index) => (
+                <button
+                  key={item.id}
+                  className={featuredItem.id === item.id ? "active" : ""}
+                  onClick={() => setAutoFrame(index)}
+                  aria-label={`切换到 ${item.title}`}
+                >
+                  <i />
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="gallery-toolbar">
             <div className="gallery-filters" role="group" aria-label="按景别筛选画廊">
               {[
@@ -567,6 +611,8 @@ export default function Home() {
                   <img
                     src={item.src}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     style={{ objectPosition: item.position ?? "center" }}
                   />
                   <span className="gallery-number">{String(item.id).padStart(2, "0")}</span>
@@ -596,7 +642,7 @@ export default function Home() {
             <span>ROOM 202 · {String(visibleGallery.length).padStart(2, "0")} FRAMES</span>
           </div>
           <p className="source-note">
-            画廊仅展示椎名真白。动画截图来自作品官方站点，另含两张由你提供的无水印示范图，仅作非商业个人收藏展示。
+            画廊仅展示椎名真白。动画截图来自作品官方站点，并经过 4× 动漫超分辨率修复；另含两张由你提供的无水印示范图，仅作非商业个人收藏展示。
           </p>
         </div>
       </section>
@@ -673,6 +719,32 @@ export default function Home() {
                 <i style={{ width: `${((visibleGallery.findIndex((item) => item.id === selected.id) + 1) / visibleGallery.length) * 100}%` }} />
               </div>
               <em>← → 方向键翻页 · ESC 关闭</em>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {roomClicks >= 5 && (
+        <div
+          className="secret-art-reveal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="真白的隐藏画稿"
+          onClick={() => setRoomClicks(0)}
+        >
+          <button className="secret-art-close" onClick={() => setRoomClicks(0)} aria-label="关闭隐藏画稿">
+            ×
+          </button>
+          <div className="secret-art-sheet" onClick={(event) => event.stopPropagation()}>
+            <div className="secret-art-image">
+              <img src="/hidden-mashiro-sketch.png" alt="真白独自在 202 号房画画的隐藏水彩画稿" />
+              <i className="secret-art-light" aria-hidden="true" />
+            </div>
+            <div className="secret-art-caption">
+              <span>SECRET ARCHIVE · ROOM 202</span>
+              <h3>黄昏以前，画还没有完成。</h3>
+              <p>这才是真正的隐藏画稿：只有真白一个人的 202 号房，在第五次敲门后展开。</p>
+              <small>点击画稿外的区域即可收起</small>
             </div>
           </div>
         </div>
